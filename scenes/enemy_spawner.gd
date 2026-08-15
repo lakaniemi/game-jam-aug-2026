@@ -1,6 +1,9 @@
 extends Node2D
 
-@export var enemy_scene: PackedScene = preload("res://scenes/chaser_enemy.tscn")
+const ChaserEnemy = preload("res://scenes/chaser_enemy.tscn")
+const LittleBugEnemy = preload("res://scenes/little_bug_enemy.tscn")
+
+@export var enemy_scenes: Array[PackedScene] = [ChaserEnemy, ChaserEnemy, ChaserEnemy, LittleBugEnemy]
 @export var min_wait_time: float = 5.0
 @export var max_wait_time: float = 10.0
 
@@ -29,6 +32,7 @@ func pulse_green_twice() -> void:
     await tween.finished
 
 func spawn_enemy() -> void:
+  var enemy_scene = enemy_scenes.pick_random()
   var enemy := enemy_scene.instantiate() as Node2D
   enemy.global_position = global_position
   %EnemyContainer.add_child(enemy)

@@ -9,3 +9,10 @@ func _physics_process(delta: float) -> void:
   look_at(target_pos)
   move_and_slide()
   super._physics_process(delta)
+
+func die() -> void:
+  var explosion = explosion_scene.instantiate() as CPUParticles2D
+  explosion.global_position = global_position
+  explosion.color = original_color
+  GameManager.particle_container.add_child(explosion)
+  super.die()

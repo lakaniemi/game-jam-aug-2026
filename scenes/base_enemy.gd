@@ -1,6 +1,8 @@
 class_name Enemy
 extends CharacterBody2D
 
+var explosion_scene: PackedScene = preload("res://scenes/explosion.tscn")
+
 @export var max_health: int = 50
 @export var move_speed: float = 100.0
 @export var collision_damage: float = 10.0
@@ -47,3 +49,7 @@ func _physics_process(_delta: float) -> void:
     var collider = collision.get_collider()
     if collider is Player:
       collider.take_damage(collision_damage)
+      on_hit_player()
+      
+func on_hit_player() -> void:
+  pass

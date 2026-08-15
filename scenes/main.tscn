@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://c6ugpo2ohb2si"]
+
+[ext_resource type="Script" uid="uid://cyqrsd7ckwbkr" path="res://scenes/main.gd" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bhtj32irlr8su" path="res://scenes/enemy_spawner.tscn" id="2_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cytb0cwns1e8" path="res://scenes/player.tscn" id="3_o6xl0"]
+[ext_resource type="Script" uid="uid://cxalce3od81nk" path="res://scripts/projectile_container.gd" id="4_tipki"]
+[ext_resource type="PackedScene" uid="uid://bkjbea04vkjxu" path="res://scenes/hud.tscn" id="5_85g3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lp4ky"]
+size = Vector2(3080, 40)
+
+[node name="Main" type="Node2D" unique_id=12041659]
+script = ExtResource("1_tbgi4")
+
+[node name="Map" type="Node2D" parent="." unique_id=1320362080]
+
+[node name="BG" type="ColorRect" parent="Map" unique_id=100402712]
+offset_left = -2500.0
+offset_top = -2500.0
+offset_right = 2500.0
+offset_bottom = 2500.0
+color = Color(0, 0.5967112, 0.6690311, 1)
+
+[node name="Base" type="ColorRect" parent="Map" unique_id=481301724]
+offset_left = -1500.0
+offset_top = -1500.0
+offset_right = 1500.0
+offset_bottom = 1500.0
+color = Color(0.52763903, 0.23188087, 0.21768206, 1)
+
+[node name="Walls" type="Node2D" parent="Map" unique_id=856349604]
+
+[node name="Top" type="StaticBody2D" parent="Map/Walls" unique_id=1982918244]
+position = Vector2(0, -1520)
+collision_mask = 30
+
+[node name="BG" type="ColorRect" parent="Map/Walls/Top" unique_id=667291639]
+offset_left = -1540.0
+offset_top = -20.0
+offset_right = 1540.0
+offset_bottom = 20.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Top" unique_id=1083009336]
+shape = SubResource("RectangleShape2D_lp4ky")
+
+[node name="Bottom" type="StaticBody2D" parent="Map/Walls" unique_id=1836686431]
+position = Vector2(0, 1520)
+collision_mask = 30
+
+[node name="BG" type="ColorRect" parent="Map/Walls/Bottom" unique_id=62640976]
+offset_left = -1540.0
+offset_top = -20.0
+offset_right = 1540.0
+offset_bottom = 20.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Bottom" unique_id=1693637283]
+shape = SubResource("RectangleShape2D_lp4ky")
+
+[node name="Left" type="StaticBody2D" parent="Map/Walls" unique_id=1328318782]
+position = Vector2(-1520, 0)
+rotation = 1.5707964
+collision_mask = 30
+
+[node name="BG" type="ColorRect" parent="Map/Walls/Left" unique_id=1552605869]
+offset_left = -1540.0
+offset_top = -20.0
+offset_right = 1540.0
+offset_bottom = 20.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Left" unique_id=1197018203]
+shape = SubResource("RectangleShape2D_lp4ky")
+
+[node name="Right" type="StaticBody2D" parent="Map/Walls" unique_id=644317620]
+position = Vector2(1520, 0)
+rotation = 1.5707964
+collision_mask = 30
+
+[node name="BG" type="ColorRect" parent="Map/Walls/Right" unique_id=1263275767]
+offset_left = -1540.0
+offset_top = -20.0
+offset_right = 1540.0
+offset_bottom = 20.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Right" unique_id=1825094706]
+shape = SubResource("RectangleShape2D_lp4ky")
+
+[node name="Spawners" type="Node2D" parent="Map" unique_id=236737936]
+
+[node name="EnemySpawner" parent="Map/Spawners" unique_id=1967155747 instance=ExtResource("2_tefeu")]
+position = Vector2(-1400, -1400)
+min_wait_time = 15.0
+max_wait_time = 25.0
+
+[node name="EnemySpawner2" parent="Map/Spawners" unique_id=1691269762 instance=ExtResource("2_tefeu")]
+position = Vector2(1400, -1400)
+min_wait_time = 15.0
+max_wait_time = 25.0
+
+[node name="EnemySpawner3" parent="Map/Spawners" unique_id=138860502 instance=ExtResource("2_tefeu")]
+position = Vector2(1400, 1400)
+min_wait_time = 15.0
+max_wait_time = 25.0
+
+[node name="EnemySpawner4" parent="Map/Spawners" unique_id=1057346071 instance=ExtResource("2_tefeu")]
+position = Vector2(-1400, 1400)
+min_wait_time = 15.0
+max_wait_time = 25.0
+
+[node name="EnemySpawner5" parent="Map/Spawners" unique_id=1770946623 instance=ExtResource("2_tefeu")]
+position = Vector2(-1400, 0)
+min_wait_time = 15.0
+max_wait_time = 25.0
+
+[node name="EnemySpawner6" parent="Map/Spawners" unique_id=2013802721 instance=ExtResource("2_tefeu")]
+position = Vector2(0, -1400)
+min_wait_time = 15.0
+max_wait_time = 25.0
+
+[node name="EnemySpawner7" parent="Map/Spawners" unique_id=740280136 instance=ExtResource("2_tefeu")]
+position = Vector2(0, 1400)
+min_wait_time = 15.0
+max_wait_time = 25.0
+
+[node name="EnemySpawner8" parent="Map/Spawners" unique_id=668541058 instance=ExtResource("2_tefeu")]
+position = Vector2(1400, 0)
+min_wait_time = 15.0
+max_wait_time = 25.0
+
+[node name="EnemySpawner9" parent="Map/Spawners" unique_id=216876587 instance=ExtResource("2_tefeu")]
+position = Vector2(700, 700)
+min_wait_time = 1.0
+max_wait_time = 2.0
+
+[node name="EnemySpawner10" parent="Map/Spawners" unique_id=660740425 instance=ExtResource("2_tefeu")]
+position = Vector2(-700, 700)
+min_wait_time = 5.0
+max_wait_time = 15.0
+
+[node name="EnemySpawner11" parent="Map/Spawners" unique_id=2008613727 instance=ExtResource("2_tefeu")]
+position = Vector2(-700, -700)
+min_wait_time = 5.0
+max_wait_time = 15.0
+
+[node name="EnemySpawner12" parent="Map/Spawners" unique_id=635917488 instance=ExtResource("2_tefeu")]
+position = Vector2(700, -700)
+min_wait_time = 5.0
+max_wait_time = 15.0
+
+[node name="Player" parent="." unique_id=1464175988 instance=ExtResource("3_o6xl0")]
+
+[node name="ProjectileContainer" type="Node2D" parent="." unique_id=1187599804]
+script = ExtResource("4_tipki")
+
+[node name="EnemyContainer" type="Node2D" parent="." unique_id=781660122]
+unique_name_in_owner = true
+
+[node name="ParticleContainer" type="Node2D" parent="." unique_id=2065525815]
+
+[node name="HUD" parent="." unique_id=667933105 instance=ExtResource("5_85g3d")]

@@ -4,6 +4,7 @@ signal total_score_updated(score: int)
 signal game_ended(final_score: int)
 var player: CharacterBody2D = null
 var total_score = 0
+var particle_container: Node2D = null;
 
 func on_enemy_died(score) -> void:
   total_score += score

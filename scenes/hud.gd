@@ -6,6 +6,8 @@ extends CanvasLayer
 @onready var game_over_screen: Control = $GameOverScreen
 @onready var final_score_text: Label = $GameOverScreen/VBoxContainer/ScoreText
 @onready var restart_button: Button = $GameOverScreen/VBoxContainer/RestartButton
+@onready var weapon_heat_bar: ProgressBar = $Control/WeaponHeatBar
+@onready var weapon_name: Label = $Control/WeaponName
 
 var health_tween: Tween
 
@@ -27,6 +29,14 @@ func update_health(current_hp: int, max_hp: int) -> void:
     .set_ease(Tween.EASE_OUT)
   
   health_text.text = str(current_hp)
+
+func on_weapon_swapped(new_weapon_name: String, heat: float, is_overheated: bool) -> void:
+  weapon_name.text = new_weapon_name
+  on_heat_changed(heat, is_overheated)
+
+func on_heat_changed(heat: float, is_overheated: bool) -> void:
+  weapon_heat_bar.value = heat
+  weapon_heat_bar.modulate = Color.RED if is_overheated else Color.WHITE
 
 func show_game_over_screen(final_score: int) -> void:
   final_score_text.text = "Final score: %d" % final_score
