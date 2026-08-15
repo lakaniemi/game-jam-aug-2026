@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bwlmv4waruh7i"]
+
+[ext_resource type="PackedScene" uid="uid://bjint0deaelq1" path="res://scenes/base_enemy.tscn" id="1_107yy"]
+[ext_resource type="Script" uid="uid://cer3jeuw5pcjt" path="res://scenes/chaser_enemy.gd" id="2_5k2po"]
+
+[node name="ChaserEnemy" unique_id=492861107 instance=ExtResource("1_107yy")]
+script = ExtResource("2_5k2po")
+
+[node name="Polygon2D" parent="." index="0" unique_id=1788271164]
+color = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-16, -8, -8, -16, 16, -16, 8, -8, 16, 0, 8, 8, 16, 16, -8, 16, -16, 8)
+
+[node name="CollisionPolygon2D" parent="." index="1" unique_id=1436451234]
+polygon = PackedVector2Array(-16, -8, -8, -16, 16, -16, 8, -8, 16, 0, 8, 8, 16, 16, -8, 16, -16, 8)

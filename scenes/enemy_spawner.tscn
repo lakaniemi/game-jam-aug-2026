@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bhtj32irlr8su"]
+
+[ext_resource type="Script" uid="uid://ds3md8cr1l5uy" path="res://scenes/enemy_spawner.gd" id="1_ks1gq"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=1967155747]
+script = ExtResource("1_ks1gq")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=300944818]
+color = Color(0.49943948, 0.49943954, 0.49943948, 1)
+polygon = PackedVector2Array(-16, -8, -8, -16, 8, -16, 16, -8, 16, 8, 8, 16, -8, 16, -16, 8)

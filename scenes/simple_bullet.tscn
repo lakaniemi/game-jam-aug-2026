@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://44pdxvgji3vh"]
+
+[ext_resource type="Script" uid="uid://fwowlwfu2wus" path="res://scenes/simple_bullet.gd" id="1_a54mm"]
+
+[node name="SimpleBullet" type="Area2D" unique_id=447349629]
+collision_layer = 0
+script = ExtResource("1_a54mm")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1153768802]
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-3, -1, 3, -1, 3, 1, -3, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1327856660]
+polygon = PackedVector2Array(-3, -1, 3, -1, 3, 1, -3, 1)

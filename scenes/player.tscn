@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cytb0cwns1e8"]
+
+[ext_resource type="Script" uid="uid://b2v8fq5pp5o80" path="res://scenes/player.gd" id="1_3vyb7"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1464175988]
+collision_layer = 2
+collision_mask = 21
+script = ExtResource("1_3vyb7")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=891253165]
+polygon = PackedVector2Array(16, 0, -16, -16, -16, 16)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1230193129]
+polygon = PackedVector2Array(16, 0, -16, -16, -16, 16)
+
+[node name="BulletSource" type="Marker2D" parent="." unique_id=1460245570]
+position = Vector2(16, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=385178454]

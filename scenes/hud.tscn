@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bkjbea04vkjxu"]
+
+[ext_resource type="Script" uid="uid://blbs7nc2a8c6t" path="res://scenes/hud.gd" id="1_ahhtf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toqtt"]
+bg_color = Color(0.1639035, 0.72238326, 1.92523e-07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="CanvasLayer" unique_id=667933105]
+script = ExtResource("1_ahhtf")
+
+[node name="Control" type="Control" parent="." unique_id=600807151]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Control" unique_id=101966331]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 266.0
+offset_bottom = 42.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_toqtt")
+show_percentage = false
+
+[node name="HealthText" type="Label" parent="Control" unique_id=425965378]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 266.0
+offset_bottom = 42.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreText" type="Label" parent="Control" unique_id=1019157228]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 49.0
+offset_right = 250.0
+offset_bottom = 73.0
+
+[node name="GameOverScreen" type="Control" parent="." unique_id=610952305]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -180.0
+offset_right = 240.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen" unique_id=250268808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverScreen" unique_id=827490320]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_top = 20.0
+offset_right = 126.0
+offset_bottom = 340.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="GameOverScreen/VBoxContainer" unique_id=864582261]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "GAME OVER!"
+
+[node name="ScoreText" type="Label" parent="GameOverScreen/VBoxContainer" unique_id=680401727]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverScreen/VBoxContainer" unique_id=668726471]
+process_mode = 3
+layout_mode = 2
+size_flags_vertical = 6
+text = "Restart"
