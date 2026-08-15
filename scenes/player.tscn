@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://b2v8fq5pp5o80" path="res://scenes/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dr74ihf6ovwdc" path="res://scripts/pistol.gd" id="2_g2els"]
 [ext_resource type="Script" uid="uid://c6e28wscu2wj2" path="res://scripts/shotgun.gd" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://ch8ibstmxmfbu" path="res://sounds/pew.wav" id="3_qlg0r"]
 [ext_resource type="Script" uid="uid://bo7m8sna8ig8e" path="res://scripts/machine_gun.gd" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://dirpgf2yb863y" path="res://sounds/shotgun.wav" id="5_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://djfuulwrfs15l" path="res://sounds/machinegun.wav" id="7_fjrip"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1464175988]
 collision_layer = 2
@@ -26,9 +29,10 @@ position = Vector2(16, 0)
 [node name="Pistol" type="Node2D" parent="WeaponHolder" unique_id=689501433]
 script = ExtResource("2_g2els")
 weapon_name = "Pistol"
+shoot_sound = ExtResource("3_qlg0r")
 fire_rate = 0.7
 bullet_speed = 900.0
-bullet_damage = 20
+bullet_damage = 25
 cooldown_rate = 10.0
 
 [node name="Shotgun" type="Node2D" parent="WeaponHolder" unique_id=779193679]
@@ -36,6 +40,7 @@ script = ExtResource("3_qhqgy")
 pellet_count = 10
 weapon_name = "Shotgun"
 player_color = Color(1, 0.47843137, 0, 1)
+shoot_sound = ExtResource("5_tuyoq")
 fire_rate = 2.0
 bullet_speed = 900.0
 heat_per_shot = 30.0
@@ -45,6 +50,7 @@ cooldown_rate = 8.0
 script = ExtResource("4_dqkch")
 weapon_name = "Machine Gun"
 player_color = Color(0.011764706, 0.21176471, 1, 1)
+shoot_sound = ExtResource("7_fjrip")
 fire_rate = 0.1
 bullet_speed = 800.0
 heat_per_shot = 4.0

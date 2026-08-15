@@ -11,6 +11,8 @@ signal weapon_heat_changed(heat: float, is_overheated: bool)
 @onready var weapon_holder: Node2D = $WeaponHolder
 @onready var audio_player: AudioStreamPlayer2D = $BulletSource/AudioStreamPlayer2D
 
+@export var hurt_sounds: Array[AudioStream] = []
+
 var weapons: Array[WeaponBase] = []
 var current_weapon_index: int = 0
 var active_weapon: WeaponBase
@@ -73,6 +75,10 @@ func take_damage(amount: int) -> void:
   if current_health <= 0:
     GameManager.on_player_died()
     queue_free()
+
+  if not hurt_sounds.is_empty():
+    var random_sound = hurt_sounds.pick_random()
+    GameManager.play_sound_at_pos(random_sound, global_position)
 
   can_take_damage = false
   await get_tree().create_timer(invincibility_time).timeout

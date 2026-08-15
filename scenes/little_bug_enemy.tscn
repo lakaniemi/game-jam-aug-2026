@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://bjint0deaelq1" path="res://scenes/base_enemy.tscn" id="1_oftos"]
 [ext_resource type="Script" uid="uid://qcxdseds814x" path="res://scenes/little_bug_enemy.gd" id="2_frq4w"]
+[ext_resource type="AudioStream" uid="uid://bxq0tiqol1wb3" path="res://sounds/bug_death.wav" id="3_0iwkm"]
 
 [node name="LittleBugEnemy" unique_id=492861107 instance=ExtResource("1_oftos")]
 script = ExtResource("2_frq4w")
+death_sound = ExtResource("3_0iwkm")
 max_health = 10
 move_speed = 300.0
 collision_damage = 30.0

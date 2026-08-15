@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 var explosion_scene: PackedScene = preload("res://scenes/explosion.tscn")
 
+@export var death_sound: AudioStream
+
 @export var max_health: int = 50
 @export var move_speed: float = 100.0
 @export var collision_damage: float = 10.0
@@ -40,6 +42,8 @@ func flash_hit() -> void:
     .set_ease(Tween.EASE_OUT)
 
 func die() -> void:
+  if death_sound:
+    GameManager.play_sound_at_pos(death_sound, global_position)
   GameManager.on_enemy_died(score_on_kill)
   queue_free()
 
